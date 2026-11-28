@@ -14,7 +14,8 @@ Media pembelajaran interaktif IPAS untuk kelas 5 SD. Materi mencakup komponen bi
 
 | Bagian | Isi |
 | --- | --- |
-| Login | Nama panggilan, kelas, dan sekolah. Tanpa kata sandi; profil disimpan di `localStorage`. |
+| Pembuka | Video `1-videobg` tampil penuh sebelum login, dengan tombol Mulai dan Lewati. |
+| Login | Nama panggilan, kelas, dan sekolah. Tanpa kata sandi; profil disimpan di `localStorage`; karakter memakai PNG transparan `2-karakter`. |
 | Beranda | Menu “Ruang Jelajah” dengan latar hutan, karakter, dan tombol Tujuan, Materi, Video, Kuis. |
 | Tujuan | Tiga tujuan pembelajaran dari aset revisi, ditampilkan sebagai kartu. |
 | Video | Galeri tiga video: pembuka, mengenal ekosistem, dan rantai makanan. |
@@ -75,7 +76,7 @@ Aset awal berasal dari folder `MPI Ekosistem` yang diberikan pengguna:
 - Karakter diposisikan dengan persentase terhadap peta, lalu dianimasikan dengan transisi `left`/`top` dan keyframe berjalan.
 - Video tidak disimpan oleh service worker karena berukuran besar; file inti tetap tersedia offline.
 - Video sudah dikompres ke H.264 sekitar 2,2 Mbps dengan audio AAC 96 kbps.
-- Peta, slide materi, dan kartu tujuan disimpan sebagai JPEG (kualitas 90–92), karakter serta tombol sebagai PNG transparan yang diperkecil. Total aset sekitar 15,5 MB.
+- Peta, slide materi, dan kartu tujuan disimpan sebagai JPEG (kualitas 90–92), karakter serta tombol sebagai PNG transparan yang diperkecil. Total aset sekitar 15,3 MB.
 
 ## Keterbatasan yang diketahui
 

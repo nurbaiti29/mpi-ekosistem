@@ -6,7 +6,7 @@
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
   const STORAGE_KEY = "mpi-ekosistem-v1";
-  const ROUTES = ["login", "home", "tujuan", "video", "materi", "peta", "sertifikat"];
+  const ROUTES = ["splash", "login", "home", "tujuan", "video", "materi", "peta", "sertifikat"];
 
   const MATERI = [
     {
@@ -203,7 +203,7 @@
 
   function syncVideoSound() {
     $$("video").forEach((video) => {
-      video.muted = !state.sound;
+      video.muted = video.id === "splashVideo" ? true : !state.sound;
     });
     const btn = $("#btnSound");
     btn.setAttribute("aria-pressed", String(state.sound));
@@ -236,7 +236,7 @@
 
   function updateHUD() {
     const hud = $("#hud");
-    const logged = hasProfile() && currentRoute !== "login";
+    const logged = hasProfile() && currentRoute !== "login" && currentRoute !== "splash";
     hud.hidden = !logged;
     document.body.classList.toggle("is-logged", logged);
     if (state.profile) {
@@ -268,7 +268,7 @@
 
   function activate(route) {
     if (!ROUTES.includes(route)) route = "home";
-    if (!hasProfile() && route !== "login") {
+    if (!hasProfile() && route !== "login" && route !== "splash") {
       route = "login";
       history.replaceState(null, "", "#login");
     }
@@ -280,17 +280,18 @@
 
     currentRoute = route;
     document.body.dataset.route = route;
-    $$("#screen-video video, #materiStage video").forEach((video) => video.pause());
+    $$("#splashVideo, #screen-video video, #materiStage video").forEach((video) => video.pause());
     $$(".screen").forEach((screen) => {
       screen.classList.toggle("active", screen.id === `screen-${route}`);
     });
     updateHUD();
 
-    if (route !== "login") {
+    if (route !== "login" && route !== "splash") {
       updateHomeStats();
       window.scrollTo(0, 0);
     }
 
+    if (route === "splash") playSplash();
     if (route === "login") renderLogin();
     if (route === "materi") renderMateri();
     if (route === "peta") renderMap();
@@ -348,7 +349,6 @@
     save();
     sfx.click();
     go("home");
-    if (!state.introSeen) setTimeout(openIntro, 450);
   });
 
   $("#btnResume").addEventListener("click", () => {
@@ -828,6 +828,29 @@
   });
 
   /* ------------------------------------------------------------------ */
+  /* Splash pembuka                                                      */
+  /* ------------------------------------------------------------------ */
+
+  function playSplash() {
+    const video = $("#splashVideo");
+    if (!video) return;
+    video.muted = true;
+    video.currentTime = 0;
+    const play = video.play();
+    if (play && typeof play.catch === "function") play.catch(() => {});
+  }
+
+  function finishSplash() {
+    try { sessionStorage.setItem("mpi-splash-seen", "1"); } catch (err) { /* private mode */ }
+    const video = $("#splashVideo");
+    if (video) video.pause();
+    go(hasProfile() ? "home" : "login");
+  }
+
+  $("#btnSplashStart").addEventListener("click", finishSplash);
+  $("#btnSplashSkip").addEventListener("click", finishSplash);
+
+  /* ------------------------------------------------------------------ */
   /* Intro                                                               */
   /* ------------------------------------------------------------------ */
 
@@ -923,15 +946,14 @@
   /* ------------------------------------------------------------------ */
 
   function boot() {
-    const initial = currentHashRoute();
-    if (!hasProfile()) {
-      if (initial !== "login") history.replaceState(null, "", "#login");
-      activate("login");
-    } else {
-      const route = initial || "home";
-      if (!initial) history.replaceState(null, "", "#home");
-      activate(route);
-    }
+    let splashSeen = false;
+    try { splashSeen = sessionStorage.getItem("mpi-splash-seen") === "1"; } catch (err) { /* private mode */ }
+
+    let route = currentHashRoute();
+    if (!route) route = splashSeen ? (hasProfile() ? "home" : "login") : "splash";
+    if (!hasProfile() && route !== "login" && route !== "splash") route = "login";
+    history.replaceState(null, "", `#${route}`);
+    activate(route);
 
     if ("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)) {
       navigator.serviceWorker.register("sw.js").catch(() => {});

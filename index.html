@@ -42,6 +42,18 @@
   </header>
 
   <main id="app">
+    <!-- ============ SPLASH ============ -->
+    <section class="screen screen-splash" id="screen-splash">
+      <div class="splash-stage">
+        <video class="splash-video" id="splashVideo" autoplay muted loop playsinline preload="auto" src="assets/video/intro.mp4" aria-label="Video pembuka Misi Rahasia Hutan"></video>
+        <span class="splash-shade" aria-hidden="true"></span>
+        <div class="splash-actions">
+          <button class="btn btn-primary btn-lg" type="button" id="btnSplashStart">Mulai Petualangan</button>
+          <button class="btn btn-ghost" type="button" id="btnSplashSkip">Lewati</button>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ LOGIN ============ -->
     <section class="screen screen-login" id="screen-login">
       <div class="login-shell">
@@ -54,7 +66,7 @@
             <li><b>3</b> soal</li>
             <li><b>1</b> peta misi</li>
           </ul>
-          <img class="login-char" src="assets/img/karakter-tanam.png" alt="Karakter penjelajah berhijab membawa pot tanaman">
+          <img class="login-char" src="assets/ui/ruang-char.png" alt="Karakter penjelajah berhijab menunjuk ke arah formulir">
           <span class="art-hill art-hill-a" aria-hidden="true"></span>
           <span class="art-hill art-hill-b" aria-hidden="true"></span>
         </div>
