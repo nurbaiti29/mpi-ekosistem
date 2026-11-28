@@ -1,6 +1,6 @@
 /* Service worker Ekosistem: Rahasia Hutan.
    Naikkan VERSI setiap kali file inti diubah agar perangkat mengambil versi baru. */
-const VERSI = "mpi-ekosistem-v11";
+const VERSI = "mpi-ekosistem-v12";
 const CORE = [
   "./",
   "./index.html",
