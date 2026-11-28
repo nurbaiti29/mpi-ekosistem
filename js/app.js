@@ -6,7 +6,7 @@
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
   const STORAGE_KEY = "mpi-ekosistem-v1";
-  const ROUTES = ["login", "home", "materi", "peta", "sertifikat"];
+  const ROUTES = ["login", "home", "tujuan", "video", "materi", "peta", "sertifikat"];
 
   const MATERI = [
     {
@@ -279,6 +279,8 @@
     }
 
     currentRoute = route;
+    document.body.dataset.route = route;
+    $$("#screen-video video, #materiStage video").forEach((video) => video.pause());
     $$(".screen").forEach((screen) => {
       screen.classList.toggle("active", screen.id === `screen-${route}`);
     });
@@ -784,7 +786,7 @@
     if (!state.profile) return;
     setText("#certName", state.profile.nama);
     const school = [state.profile.kelas ? `Kelas ${state.profile.kelas}` : "", state.profile.sekolah].filter(Boolean).join(" · ");
-    setText("#certSchool", school || "Kelas 3 SD");
+    setText("#certSchool", school || "IPAS Kelas 5 SD");
     const correct = quizCount();
     setText("#certScore", `${correct}/3`);
 

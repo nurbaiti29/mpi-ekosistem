@@ -1,8 +1,8 @@
 # Ekosistem: Rahasia Hutan
 
-Media pembelajaran interaktif Matematika/IPAS untuk kelas 3 SD. Materi mencakup komponen biotik dan abiotik, rantai dan jaring-jaring makanan, serta keseimbangan ekosistem.
+Media pembelajaran interaktif IPAS untuk kelas 5 SD. Materi mencakup komponen biotik dan abiotik, rantai dan jaring-jaring makanan, serta keseimbangan ekosistem.
 
-**Tahap 1:** login profil, buku materi 3 halaman, peta kuis dengan karakter berjalan dari START ke FINISH, dan sertifikat.
+**Tahap 1:** login profil, menu Ruang Jelajah, tujuan pembelajaran, galeri video, buku materi 3 halaman, peta kuis dengan karakter berjalan dari START ke FINISH, dan sertifikat.
 
 ## Cara membuka
 
@@ -15,7 +15,9 @@ Media pembelajaran interaktif Matematika/IPAS untuk kelas 3 SD. Materi mencakup 
 | Bagian | Isi |
 | --- | --- |
 | Login | Nama panggilan, kelas, dan sekolah. Tanpa kata sandi; profil disimpan di `localStorage`. |
-| Beranda | Ringkasan kemajuan, tombol materi, peta kuis, dan sertifikat. |
+| Beranda | Menu “Ruang Jelajah” dengan latar hutan, karakter, dan tombol Tujuan, Materi, Video, Kuis. |
+| Tujuan | Tiga tujuan pembelajaran dari aset revisi, ditampilkan sebagai kartu. |
+| Video | Galeri tiga video: pembuka, mengenal ekosistem, dan rantai makanan. |
 | Materi | Tiga halaman: video 1, video 2, dan slide 3. Setiap halaman punya poin kunci. |
 | Peta kuis | Latar peta hutan, karakter berdiri di dekat START, berjalan ke stasiun 1, 2, 3, lalu FINISH. |
 | Kuis | Tiga soal pilihan ganda dengan umpan balik video benar/salah dan pembahasan. |
@@ -45,6 +47,7 @@ mpi-ekosistem/
 └── assets/
     ├── fonts/      Baloo 2 + lisensi OFL
     ├── img/        peta, slide materi 3, karakter transparan, ikon
+    ├── ui/         latar Ruang Jelajah, judul, tombol menu, kartu tujuan
     └── video/      intro, materi 1, materi 2, benar, salah
 ```
 
@@ -54,7 +57,10 @@ Aset awal berasal dari folder `MPI Ekosistem` yang diberikan pengguna:
 
 - `9-slideisi.png` → latar peta kuis
 - `7-slideisi.png` → slide materi 3
-- `4-video.mp4` → video intro
+- `1-videobg.mp4` → video pembuka “Misi Rahasia Hutan” (IPAS Kelas 5 SD)
+- `2-bg.png`, `2-karakter.png`, `2-judul.png` → latar, karakter, dan judul Ruang Jelajah
+- `2-btntujuan.png`, `2-btnmateri.png`, `2-btnvideo.png`, `2-btnkuis.png`, `btnmulai.png` → tombol menu
+- `3-tujuan.png`, `3-point1.png`–`3-point3.png` → layar tujuan pembelajaran
 - `5-videomateri.mp4` → video materi 1
 - `6-animasimateri.mp4` → video materi 2
 - `13-animasijawabanbenar.mp4` dan `14-animasijawabansalah.mp4` → umpan balik
@@ -69,7 +75,7 @@ Aset awal berasal dari folder `MPI Ekosistem` yang diberikan pengguna:
 - Karakter diposisikan dengan persentase terhadap peta, lalu dianimasikan dengan transisi `left`/`top` dan keyframe berjalan.
 - Video tidak disimpan oleh service worker karena berukuran besar; file inti tetap tersedia offline.
 - Video sudah dikompres ke H.264 sekitar 2,2 Mbps dengan audio AAC 96 kbps.
-- Peta dan slide materi disimpan sebagai JPEG (kualitas 90–92), karakter sebagai PNG transparan yang diperkecil. Total aset sekitar 13 MB.
+- Peta, slide materi, dan kartu tujuan disimpan sebagai JPEG (kualitas 90–92), karakter serta tombol sebagai PNG transparan yang diperkecil. Total aset sekitar 15,5 MB.
 
 ## Keterbatasan yang diketahui
 
