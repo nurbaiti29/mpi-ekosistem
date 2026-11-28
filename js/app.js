@@ -353,7 +353,7 @@
 
   $("#btnResume").addEventListener("click", () => {
     sfx.click();
-    go("home");
+    go("intro");
   });
 
   $("#btnSwitch").addEventListener("click", () => {
