@@ -31,7 +31,7 @@
     },
     {
       type: "image",
-      src: "assets/img/materi-3.png",
+      src: "assets/img/materi-3.jpg",
       title: "Energi dan Keseimbangan Ekosistem",
       points: [
         "Semakin tinggi tingkat trofik, semakin sedikit energi yang tersedia.",

@@ -68,7 +68,8 @@ Aset awal berasal dari folder `MPI Ekosistem` yang diberikan pengguna:
 - Kemajuan disimpan di `localStorage` dengan kunci `mpi-ekosistem-v1`.
 - Karakter diposisikan dengan persentase terhadap peta, lalu dianimasikan dengan transisi `left`/`top` dan keyframe berjalan.
 - Video tidak disimpan oleh service worker karena berukuran besar; file inti tetap tersedia offline.
-- Video sudah dikompres ke H.264 sekitar 2,2 Mbps dengan audio AAC 96 kbps. Total aset sekitar 18 MB.
+- Video sudah dikompres ke H.264 sekitar 2,2 Mbps dengan audio AAC 96 kbps.
+- Peta dan slide materi disimpan sebagai JPEG (kualitas 90–92), karakter sebagai PNG transparan yang diperkecil. Total aset sekitar 13 MB.
 
 ## Keterbatasan yang diketahui
 
