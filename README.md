@@ -2,7 +2,7 @@
 
 Media pembelajaran interaktif IPAS untuk kelas 5 SD. Materi mencakup komponen biotik dan abiotik, rantai dan jaring-jaring makanan, serta keseimbangan ekosistem.
 
-**Tahap 1:** login profil, menu Ruang Jelajah, tujuan pembelajaran, galeri video, buku materi 3 halaman, peta kuis dengan karakter berjalan dari START ke FINISH, dan sertifikat.
+**Tahap 1:** login profil → video intro dengan tombol Lanjut → menu Ruang Jelajah, tujuan pembelajaran, galeri video, buku materi 3 halaman, peta kuis dengan karakter berjalan dari START ke FINISH, dan sertifikat.
 
 ## Cara membuka
 
@@ -14,9 +14,9 @@ Media pembelajaran interaktif IPAS untuk kelas 5 SD. Materi mencakup komponen bi
 
 | Bagian | Isi |
 | --- | --- |
-| Pembuka | Video `1-videobg` tampil penuh sebelum login, dengan tombol Mulai dan Lewati. |
 | Login | Nama panggilan, kelas, dan sekolah. Tanpa kata sandi; profil disimpan di `localStorage`; karakter memakai PNG transparan `2-karakter`. |
-| Beranda | Menu “Ruang Jelajah” dengan latar hutan, karakter, dan tombol Tujuan, Materi, Video, Kuis. |
+| Video intro | Setelah login, video `1-videobg` tampil dengan tombol Lanjut. |
+| Beranda | Slide “Ruang Jelajah” muncul setelah video intro; tombol Tujuan, Materi, Video, dan Kuis muncul satu per satu dengan efek pop-up. |
 | Tujuan | Tiga tujuan pembelajaran dari aset revisi, ditampilkan sebagai kartu. |
 | Video | Galeri tiga video: pembuka, mengenal ekosistem, dan rantai makanan. |
 | Materi | Tiga halaman: video 1, video 2, dan slide 3. Setiap halaman punya poin kunci. |

@@ -6,7 +6,7 @@
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
   const STORAGE_KEY = "mpi-ekosistem-v1";
-  const ROUTES = ["splash", "login", "home", "tujuan", "video", "materi", "peta", "sertifikat"];
+  const ROUTES = ["login", "intro", "home", "tujuan", "video", "materi", "peta", "sertifikat"];
 
   const MATERI = [
     {
@@ -203,7 +203,7 @@
 
   function syncVideoSound() {
     $$("video").forEach((video) => {
-      video.muted = video.id === "splashVideo" ? true : !state.sound;
+      video.muted = !state.sound;
     });
     const btn = $("#btnSound");
     btn.setAttribute("aria-pressed", String(state.sound));
@@ -236,7 +236,7 @@
 
   function updateHUD() {
     const hud = $("#hud");
-    const logged = hasProfile() && currentRoute !== "login" && currentRoute !== "splash";
+    const logged = hasProfile() && currentRoute !== "login" && currentRoute !== "intro";
     hud.hidden = !logged;
     document.body.classList.toggle("is-logged", logged);
     if (state.profile) {
@@ -268,7 +268,7 @@
 
   function activate(route) {
     if (!ROUTES.includes(route)) route = "home";
-    if (!hasProfile() && route !== "login" && route !== "splash") {
+    if (!hasProfile() && route !== "login") {
       route = "login";
       history.replaceState(null, "", "#login");
     }
@@ -280,18 +280,18 @@
 
     currentRoute = route;
     document.body.dataset.route = route;
-    $$("#splashVideo, #screen-video video, #materiStage video").forEach((video) => video.pause());
+    $$("#openingVideo, #screen-video video, #materiStage video").forEach((video) => video.pause());
     $$(".screen").forEach((screen) => {
       screen.classList.toggle("active", screen.id === `screen-${route}`);
     });
     updateHUD();
 
-    if (route !== "login" && route !== "splash") {
+    if (route !== "login" && route !== "intro") {
       updateHomeStats();
       window.scrollTo(0, 0);
     }
 
-    if (route === "splash") playSplash();
+    if (route === "intro") playOpening();
     if (route === "login") renderLogin();
     if (route === "materi") renderMateri();
     if (route === "peta") renderMap();
@@ -348,7 +348,7 @@
     $("#loginError").textContent = "";
     save();
     sfx.click();
-    go("home");
+    go("intro");
   });
 
   $("#btnResume").addEventListener("click", () => {
@@ -828,27 +828,30 @@
   });
 
   /* ------------------------------------------------------------------ */
-  /* Splash pembuka                                                      */
+  /* Intro setelah login                                                 */
   /* ------------------------------------------------------------------ */
 
-  function playSplash() {
-    const video = $("#splashVideo");
+  function playOpening() {
+    const video = $("#openingVideo");
     if (!video) return;
-    video.muted = true;
     video.currentTime = 0;
+    video.muted = !state.sound;
     const play = video.play();
-    if (play && typeof play.catch === "function") play.catch(() => {});
+    if (play && typeof play.catch === "function") {
+      play.catch(() => {
+        video.muted = true;
+        video.play().catch(() => {});
+      });
+    }
   }
 
-  function finishSplash() {
-    try { sessionStorage.setItem("mpi-splash-seen", "1"); } catch (err) { /* private mode */ }
-    const video = $("#splashVideo");
+  function finishOpening() {
+    const video = $("#openingVideo");
     if (video) video.pause();
-    go(hasProfile() ? "home" : "login");
+    go("home");
   }
 
-  $("#btnSplashStart").addEventListener("click", finishSplash);
-  $("#btnSplashSkip").addEventListener("click", finishSplash);
+  $("#btnOpeningNext").addEventListener("click", finishOpening);
 
   /* ------------------------------------------------------------------ */
   /* Intro                                                               */
@@ -946,12 +949,9 @@
   /* ------------------------------------------------------------------ */
 
   function boot() {
-    let splashSeen = false;
-    try { splashSeen = sessionStorage.getItem("mpi-splash-seen") === "1"; } catch (err) { /* private mode */ }
-
     let route = currentHashRoute();
-    if (!route) route = splashSeen ? (hasProfile() ? "home" : "login") : "splash";
-    if (!hasProfile() && route !== "login" && route !== "splash") route = "login";
+    if (!route) route = "login";
+    if (!hasProfile() && route !== "login") route = "login";
     history.replaceState(null, "", `#${route}`);
     activate(route);
 
