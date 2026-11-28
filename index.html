@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ekosistem: Rahasia Hutan — MPI Kelas 3 SD</title>
+  <meta name="description" content="Media pembelajaran interaktif ekosistem untuk kelas 3 SD: komponen biotik dan abiotik, rantai makanan, dan keseimbangan ekosistem.">
+  <meta name="theme-color" content="#174a3a">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <span class="bg-orb bg-orb-a"></span>
+    <span class="bg-orb bg-orb-b"></span>
+    <span class="bg-leaf bg-leaf-a"></span>
+    <span class="bg-leaf bg-leaf-b"></span>
+  </div>
+
+  <header class="hud" id="hud" hidden>
+    <div class="hud-left">
+      <button class="icon-btn" id="btnHome" type="button" aria-label="Ke beranda" title="Beranda">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 20v-5h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="hud-brand">Ekosistem<span>Rahasia Hutan</span></span>
+    </div>
+    <div class="hud-right">
+      <span class="player-chip" id="playerChip">
+        <span class="player-dot" aria-hidden="true"></span>
+        <b id="hudName">Penjelajah</b>
+      </span>
+      <button class="icon-btn" id="btnSound" type="button" aria-label="Matikan suara" aria-pressed="true" title="Suara">
+        <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="m16 9 5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" id="btnLogout" type="button" aria-label="Keluar" title="Keluar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 8l-4 4 4 4M6 12h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- ============ LOGIN ============ -->
+    <section class="screen screen-login" id="screen-login">
+      <div class="login-shell">
+        <div class="login-art">
+          <span class="eyebrow">Media Pembelajaran Interaktif · Kelas 3 SD</span>
+          <h1>Ekosistem<br><em>Rahasia Hutan</em></h1>
+          <p class="login-lead">Jelajahi hutan, kenali makhluk hidup dan benda tak hidup, lalu jaga keseimbangan ekosistem.</p>
+          <ul class="login-facts">
+            <li><b>3</b> materi</li>
+            <li><b>3</b> soal</li>
+            <li><b>1</b> peta misi</li>
+          </ul>
+          <img class="login-char" src="assets/img/karakter-tanam.png" alt="Karakter penjelajah berhijab membawa pot tanaman">
+          <span class="art-hill art-hill-a" aria-hidden="true"></span>
+          <span class="art-hill art-hill-b" aria-hidden="true"></span>
+        </div>
+
+        <div class="login-card">
+          <div class="resume-box" id="resumeBox" hidden>
+            <span class="eyebrow">Profil tersimpan</span>
+            <h2>Selamat datang kembali,<br><span id="resumeName">Penjelajah</span></h2>
+            <p id="resumeMeta" class="muted"></p>
+            <button class="btn btn-primary btn-block" id="btnResume" type="button">Lanjutkan Petualangan</button>
+            <button class="btn btn-ghost btn-block" id="btnSwitch" type="button">Ganti profil</button>
+          </div>
+
+          <form class="login-form" id="loginForm" novalidate>
+            <span class="eyebrow">Masuk</span>
+            <h2>Kenalan dulu, yuk!</h2>
+            <p class="muted">Nama ini akan muncul di sertifikat dan peta misi.</p>
+            <label class="field">
+              <span>Nama panggilan <b aria-hidden="true">*</b></span>
+              <input id="nama" name="nama" type="text" maxlength="24" autocomplete="given-name" placeholder="Contoh: Ayu" required>
+            </label>
+            <div class="field-row">
+              <label class="field">
+                <span>Kelas</span>
+                <input id="kelas" name="kelas" type="text" maxlength="12" placeholder="3A">
+              </label>
+              <label class="field">
+                <span>Sekolah</span>
+                <input id="sekolah" name="sekolah" type="text" maxlength="40" placeholder="SD Negeri 1">
+              </label>
+            </div>
+            <p class="form-error" id="loginError" role="alert"></p>
+            <button class="btn btn-primary btn-block" type="submit">Masuk sebagai Penjelajah</button>
+            <p class="micro">Tanpa kata sandi. Data hanya tersimpan di perangkat ini.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOME ============ -->
+    <section class="screen screen-home" id="screen-home">
+      <div class="home-hero">
+        <div class="home-copy">
+          <span class="eyebrow">Petualangan Ekosistem</span>
+          <h1>Rahasia di Balik<br>Kehidupan Hutan</h1>
+          <p class="home-lead">Tumbuhan, hewan, air, tanah, dan cahaya matahari saling membutuhkan. Ayo cari tahu bagaimana semuanya tetap seimbang!</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" type="button" data-go="peta">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+              Mulai Petualangan
+            </button>
+            <button class="btn btn-ghost" type="button" data-go="materi">Baca Materi</button>
+            <button class="btn btn-ghost btn-icon-text" type="button" id="btnIntro">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>
+              Tonton Intro
+            </button>
+          </div>
+          <div class="stat-strip">
+            <div><b id="statMateri">0</b><span>/3 materi</span></div>
+            <div><b id="statKuis">0</b><span>/3 soal</span></div>
+            <div><b id="statPeta">START</b><span>posisi</span></div>
+          </div>
+          <p class="micro">Kemajuan tersimpan otomatis untuk <b id="homeName">Penjelajah</b>.</p>
+        </div>
+
+        <div class="home-art">
+          <span class="home-ring" aria-hidden="true"></span>
+          <img class="home-char" src="assets/img/karakter-tunjuk.png" alt="Karakter penjelajah menunjuk ke arah peta">
+          <div class="float-note note-a"><b>3</b> stasiun</div>
+          <div class="float-note note-b"><b>1</b> sertifikat</div>
+          <span class="leaf-dot leaf-dot-a" aria-hidden="true"></span>
+          <span class="leaf-dot leaf-dot-b" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-card" type="button" data-go="materi">
+          <span class="menu-icon icon-book" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M10 14h18a6 6 0 0 1 6 6v32a6 6 0 0 0-6-6H10z" fill="#fff3cf" stroke="#174a3a" stroke-width="3"/><path d="M54 14H36a6 6 0 0 0-6 6v32a6 6 0 0 1 6-6h18z" fill="#ffe6a1" stroke="#174a3a" stroke-width="3"/><path d="M32 20v32" stroke="#174a3a" stroke-width="3"/></svg>
+          </span>
+          <span class="menu-title">Buku Materi</span>
+          <span class="menu-sub">Ekosistem, energi, dan harmoni</span>
+          <span class="menu-progress" id="menuMateri">0/3 halaman</span>
+        </button>
+
+        <button class="menu-card" type="button" data-go="peta">
+          <span class="menu-icon icon-map" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M8 14l14-6 20 6 14-6v42l-14 6-20-6-14 6z" fill="#bfe3b4" stroke="#174a3a" stroke-width="3" stroke-linejoin="round"/><path d="M22 8v42M42 14v42" fill="none" stroke="#174a3a" stroke-width="3"/><circle cx="32" cy="32" r="5" fill="#f2b544" stroke="#174a3a" stroke-width="2.4"/></svg>
+          </span>
+          <span class="menu-title">Peta Kuis</span>
+          <span class="menu-sub">Jalankan karakter dari START ke FINISH</span>
+          <span class="menu-progress" id="menuPeta">Mulai dari START</span>
+        </button>
+
+        <button class="menu-card" type="button" id="btnCertCard">
+          <span class="menu-icon icon-cert" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><rect x="8" y="10" width="48" height="36" rx="4" fill="#fff3cf" stroke="#174a3a" stroke-width="3"/><path d="M16 20h32M16 28h22" stroke="#174a3a" stroke-width="3" stroke-linecap="round"/><circle cx="46" cy="44" r="9" fill="#f2b544" stroke="#174a3a" stroke-width="3"/><path d="m46 39 1.6 3.4 3.7.5-2.7 2.6.7 3.7-3.3-1.8-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z" fill="#174a3a"/></svg>
+          </span>
+          <span class="menu-title">Sertifikat</span>
+          <span class="menu-sub">Selesaikan semua soal untuk membuka</span>
+          <span class="menu-progress" id="menuCert">Belum terbuka</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ MATERI ============ -->
+    <section class="screen screen-materi" id="screen-materi">
+      <div class="page-head">
+        <span class="eyebrow">Buku Materi</span>
+        <h2 id="materiHeading">Mengenal Ekosistem</h2>
+        <p id="materiSub">Halaman 1 dari 3 · tonton atau baca dengan saksama.</p>
+      </div>
+
+      <div class="materi-layout">
+        <div class="materi-stage" id="materiStage" aria-live="polite"></div>
+        <aside class="materi-side">
+          <div class="page-tabs" id="materiTabs" role="tablist" aria-label="Halaman materi">
+            <button type="button" role="tab" data-page="0">1</button>
+            <button type="button" role="tab" data-page="1">2</button>
+            <button type="button" role="tab" data-page="2">3</button>
+          </div>
+          <h3 id="materiTitle">Mengenal Ekosistem</h3>
+          <ul class="point-list" id="materiPoints"></ul>
+          <div class="materi-actions">
+            <button class="btn btn-ghost" type="button" id="btnPrevMateri">Sebelumnya</button>
+            <button class="btn btn-primary" type="button" id="btnNextMateri">Lanjut</button>
+          </div>
+          <p class="micro" id="materiNote">Materi 1 dari 3</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ PETA ============ -->
+    <section class="screen screen-peta" id="screen-peta">
+      <div class="page-head page-head-map">
+        <div>
+          <span class="eyebrow">Peta Kuis</span>
+          <h2>Jalur Penjelajah</h2>
+          <p id="mapHint">Karakter berdiri di dekat papan START. Tekan Mulai untuk soal pertama.</p>
+        </div>
+        <div class="map-chips" id="mapChips" aria-label="Progres perjalanan">
+          <span class="map-chip is-start">START</span>
+          <span class="map-chip" data-chip="1">1</span>
+          <span class="map-chip" data-chip="2">2</span>
+          <span class="map-chip" data-chip="3">3</span>
+          <span class="map-chip" data-chip="4">FINISH</span>
+        </div>
+      </div>
+
+      <div class="map-frame">
+        <div class="map-stage" id="mapStage">
+          <img class="map-img" src="assets/img/peta-kuis.png" alt="Peta hutan dengan jalur dari START menuju stasiun 1 Ekosistem, 2 Energi, 3 Harmoni, dan peti FINISH">
+          <span class="map-vignette" aria-hidden="true"></span>
+
+          <button class="map-start" id="btnStart" type="button">MULAI</button>
+
+          <button class="map-node" type="button" data-node="1" style="--x:27%;--y:30%" aria-label="Stasiun 1: Ekosistem">
+            <span class="node-ring" aria-hidden="true"></span>
+            <span class="node-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="map-node" type="button" data-node="2" style="--x:50%;--y:38%" aria-label="Stasiun 2: Energi">
+            <span class="node-ring" aria-hidden="true"></span>
+            <span class="node-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="map-node" type="button" data-node="3" style="--x:72%;--y:42%" aria-label="Stasiun 3: Harmoni">
+            <span class="node-ring" aria-hidden="true"></span>
+            <span class="node-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="map-node map-node-finish" type="button" data-node="4" style="--x:92%;--y:35%" aria-label="FINISH: peti harta karun">
+            <span class="node-ring" aria-hidden="true"></span>
+            <span class="node-check" aria-hidden="true">✓</span>
+          </button>
+
+          <div class="map-char" id="mapChar">
+            <span class="char-shadow" aria-hidden="true"></span>
+            <img src="assets/img/karakter-tunjuk.png" alt="Karakter penjelajah">
+          </div>
+        </div>
+      </div>
+
+      <div class="map-footer">
+        <p id="mapFooterHint">Perjalanan dimulai dari papan START di sisi kiri.</p>
+        <button class="btn btn-primary" type="button" id="btnMapAction">Mulai dari START</button>
+      </div>
+    </section>
+
+    <!-- ============ SERTIFIKAT ============ -->
+    <section class="screen screen-cert" id="screen-sertifikat">
+      <div class="cert-wrap">
+        <article class="certificate" id="certificate" aria-label="Sertifikat penjelajah ekosistem">
+          <div class="cert-border">
+            <span class="cert-leaf cert-leaf-a" aria-hidden="true"></span>
+            <span class="cert-leaf cert-leaf-b" aria-hidden="true"></span>
+            <span class="cert-seal" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#f2b544" stroke="#174a3a" stroke-width="3"/><path d="m32 16 4.8 10 11 1.6-8 7.8 1.9 11-9.7-5.2-9.7 5.2 1.9-11-8-7.8 11-1.6z" fill="#fff8e7" stroke="#174a3a" stroke-width="2"/></svg>
+            </span>
+            <p class="cert-kicker">SERTIFIKAT PENJELAJAH</p>
+            <h2>Rahasia Hutan</h2>
+            <p class="cert-to">Diberikan kepada</p>
+            <h1 id="certName">Penjelajah</h1>
+            <p class="cert-school" id="certSchool">Kelas 3 · SD Negeri 1</p>
+            <p class="cert-body">telah menyelesaikan perjalanan ekosistem dari START sampai FINISH, mempelajari komponen biotik dan abiotik, rantai makanan, serta keseimbangan ekosistem.</p>
+            <div class="cert-stars" id="certStars" aria-label="Bintang"></div>
+            <div class="cert-meta">
+              <span><small>Nilai</small><b id="certScore">0/3</b></span>
+              <span><small>Tanggal</small><b id="certDate">—</b></span>
+              <span><small>Posisi</small><b>FINISH</b></span>
+            </div>
+            <div class="cert-sign">
+              <span class="sign-line"></span>
+              <span>Guru Pendamping</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="cert-actions no-print">
+        <button class="btn btn-primary" type="button" id="btnPrint">Cetak Sertifikat</button>
+        <button class="btn btn-ghost" type="button" data-go="peta">Kembali ke Peta</button>
+        <button class="btn btn-ghost" type="button" id="btnReset">Main Lagi</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ INTRO VIDEO ============ -->
+  <div class="modal" id="introModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="modal-backdrop" data-close="intro"></div>
+    <div class="video-modal">
+      <div class="modal-head">
+        <div><span class="eyebrow">Video Intro</span><h2 id="introTitle">Selamat datang di hutan</h2></div>
+        <button class="icon-btn" type="button" data-close="intro" aria-label="Tutup video">✕</button>
+      </div>
+      <video id="introVideo" controls playsinline preload="metadata" src="assets/video/intro.mp4"></video>
+      <button class="btn btn-primary btn-block" type="button" data-close="intro">Mulai Menjelajah</button>
+    </div>
+  </div>
+
+  <!-- ============ QUIZ ============ -->
+  <div class="modal" id="quizModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+    <div class="modal-backdrop"></div>
+    <div class="quiz-card">
+      <div class="quiz-top">
+        <span class="quiz-step" id="quizStep">Soal 1 dari 3</span>
+        <span class="quiz-topic" id="quizTopic">Ekosistem</span>
+        <button class="icon-btn quiz-close" type="button" id="btnCloseQuiz" aria-label="Kembali ke peta">✕</button>
+      </div>
+      <h2 id="quizTitle">Manakah yang termasuk komponen abiotik dalam ekosistem?</h2>
+      <p class="quiz-instruction">Pilih satu jawaban yang paling tepat.</p>
+      <div class="quiz-options" id="quizOptions"></div>
+      <p class="quiz-explain" id="quizExplain" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- ============ FEEDBACK ============ -->
+  <div class="modal modal-feedback" id="feedbackModal" hidden aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="feedback-card">
+      <video id="feedbackVideo" playsinline preload="metadata"></video>
+      <div class="feedback-actions">
+        <button class="btn btn-ghost" type="button" id="btnSkipFeedback">Lewati</button>
+        <button class="btn btn-primary" type="button" id="btnNextFeedback">Lanjut</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
